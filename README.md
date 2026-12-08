@@ -17,10 +17,13 @@ This project analyzes a real-world public dataset of 110,527 medical appointment
 
 | Finding | Detail |
 |---|---|
-| SMS-reminded no-show rate | **27.6%** vs. 16.7% for non-reminded patients |
-| Root cause identified | Reminders were logged **after** appointments, not before, a data quality issue that flipped the apparent relationship |
-| Highest-risk lead time | Appointments scheduled **15+ days in advance** had significantly higher no-show rates |
-| Top 5 no-show neighborhoods | Identified and ranked in the findings report |
+| Overall no-show rate | **20.19%** (22,319 of 110,527 appointments) |
+| Strongest driver: lead time | Appointments booked **15+ days out** were missed **32 to 33%** of the time, about **7x** the same-day rate (4.65%) |
+| Age | 18 to 34 year olds had the highest no-show rate (23.98%); patients 55+ were the most reliable |
+| SMS data quality issue | SMS-reminded patients showed a *higher* no-show rate (**27.6%** vs. 16.7%). All SMS records were logged before the appointment, so the field likely reflects reminder-program enrollment rather than actual delivery. It can't be trusted for prediction until the logging is fixed |
+| Top 5 no-show neighbourhoods | Identified and ranked in the findings report (Santos Dumont highest at 28.92%) |
+
+**Recommendation:** same-day confirmation calls for appointments booked 15+ days out.
 
 ---
 
