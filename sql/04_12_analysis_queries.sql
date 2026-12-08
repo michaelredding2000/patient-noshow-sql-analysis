@@ -75,12 +75,12 @@ FROM appointments
 GROUP BY sms_received;
 
 -- ============================================================
--- 09: KEY FINDING - SMS reminders logged AFTER appointments
+-- 09: Check whether SMS records were logged before or after appointments
 -- ============================================================
 SELECT
     CASE
         WHEN scheduled_day::DATE <= appointment_day THEN 'Reminder before appointment'
-        ELSE 'Reminder logged AFTER appointment (data issue)'
+        ELSE 'Reminder logged after appointment'
     END AS sms_timing,
     COUNT(*) AS count,
     ROUND(AVG(CASE WHEN no_show = 'Yes' THEN 1.0 ELSE 0 END) * 100, 2) AS noshow_rate_pct
